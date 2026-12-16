@@ -69,6 +69,16 @@ To install Aana SDK via PyPI, you can use the following command:
 pip install aana
 ```
 
+Aana uses `meteorjson[orjson]` for JSON serialization and compatibility with dependencies
+that import `orjson`. When using uv in a consuming application, add the following to
+the application's root `pyproject.toml` to prevent transitive dependencies from
+installing upstream `orjson`:
+
+```toml
+[tool.uv]
+exclude-dependencies = ["orjson"]
+```
+
 By default `aana` installs only the core dependencies. The deployment-specific dependencies are not installed by default. You have two options:
 - Install the dependencies manually. You will be prompted to install the dependencies when you try to use a deployment that requires them.
 - Use extras to install all dependencies. Here are the available extras:
