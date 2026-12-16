@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Any
 
-import orjson
+import meteorjson
 from pydantic import BaseModel
 from sqlalchemy import Engine
 
@@ -49,18 +49,18 @@ def json_serializer_default(obj: object) -> object:
 
 def jsonify(
     data: Any,
-    option: int | None = orjson.OPT_SERIALIZE_NUMPY | orjson.OPT_SORT_KEYS,
+    option: int | None = meteorjson.OPT_SERIALIZE_NUMPY | meteorjson.OPT_SORT_KEYS,
     as_bytes: bool = False,
 ) -> str | bytes:
-    """Serialize content using orjson.
+    """Serialize content using meteorjson.
 
     Args:
         data (Any): The content to serialize.
-        option (int | None): The option for orjson.dumps.
+        option (int | None): The option for meteorjson.dumps.
         as_bytes (bool): Return output as bytes instead of string
 
     Returns:
         bytes | str: The serialized data as desired format.
     """
-    output = orjson.dumps(data, option=option, default=json_serializer_default)
+    output = meteorjson.dumps(data, option=option, default=json_serializer_default)
     return output if as_bytes else output.decode()

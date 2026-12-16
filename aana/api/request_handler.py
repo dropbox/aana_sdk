@@ -2,7 +2,7 @@ import logging
 from typing import Any
 from uuid import UUID
 
-import orjson
+import meteorjson
 from fastapi import APIRouter
 from fastapi.openapi.utils import get_openapi
 from ray import serve
@@ -159,7 +159,7 @@ class RequestHandler:
                 await trigger_task_webhooks(WebhookEventType.TASK_COMPLETED, task)
         except Exception as e:
             error_response = custom_exception_handler(None, e)
-            error = orjson.loads(error_response.body)
+            error = meteorjson.loads(error_response.body)
             async with get_session() as session:
                 task = await TaskRepository(session).update_status(
                     task_id, TaskStatus.FAILED, 0, error

@@ -14,7 +14,7 @@ from aana.exceptions.runtime import UploadedFileNotFound
 @pytest.fixture
 def mock_download_file(mocker):
     """Mock download_file."""
-    mock = mocker.patch("aana.core.models.image.download_file", autospec=True)
+    mock = mocker.patch("aana.core.models.media.download_file", autospec=True)
     path = resources.files("aana.tests.files.images") / "Starry_Night.jpeg"
     content = path.read_bytes()
     mock.return_value = content
@@ -147,6 +147,8 @@ def test_imageinput_convert_input_to_object(mock_download_file):
     try:
         image_object = image_input.convert_input_to_object()
         assert image_object.url == url
+        mock_download_file.assert_called_once_with(url)
+        assert image_object.path.read_bytes() == mock_download_file.return_value
     finally:
         image_object.cleanup()
 

@@ -6,7 +6,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-import orjson
+import meteorjson
 from alembic.config import Config
 from alembic.operations import Operations
 from alembic.runtime.migration import MigrationContext
@@ -117,7 +117,7 @@ class DatabaseSessionManager:
         return create_async_engine(
             connection_string,
             json_serializer=lambda obj: jsonify(obj),
-            json_deserializer=orjson.loads,
+            json_deserializer=meteorjson.loads,
             pool_size=db_config.pool_size,
             max_overflow=db_config.max_overflow,
             pool_recycle=db_config.pool_recycle,
@@ -142,7 +142,7 @@ class DatabaseSessionManager:
             connect_args={"timeout": 30},
             poolclass=NullPool,
             json_serializer=lambda obj: jsonify(obj),
-            json_deserializer=orjson.loads,
+            json_deserializer=meteorjson.loads,
             pool_recycle=db_config.pool_recycle,
         )
 
